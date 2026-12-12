@@ -7,7 +7,7 @@ import {Booking} from './Booking'
 export function App({path}:{path:string}){
  const [notice,notify]=useState('')
  useEffect(()=>{const timer=setTimeout(()=>notify(''),3000);return ()=>clearTimeout(timer)},[notice])
- const [city,change]=useState(d.cities[0]),[menu,toggle]=useState(false),[booking,open]=useState('')
+ const [city,change]=useState(d.cities[0]),[menu,toggle]=useState(false),[booking,open]=useState<string|null>(null)
  useEffect(()=>{
  const saved=sessionStorage.getItem('city')
  if(saved&&d.cities.includes(saved))change(saved)
@@ -16,8 +16,8 @@ export function App({path}:{path:string}){
  return ()=>observer.disconnect()
  },[])
  const item=d.services.find(s=>s.path===path),home=path==='/',services=path==='/services/',contact=path==='/contact/',about=path==='/about/'
- const scene=d.scenes[d.services.indexOf(item!) ] || (!item && d.scenes[about?1:2])
- const book=()=>{toggle(false);open(item?.name||d.services[0].name)}
+ const scene=about?d.pageImages.about:contact?d.pageImages.contact:item?d.scenes[d.services.indexOf(item)]:undefined
+ const book=()=>{toggle(false);open(home?'':item?.name||d.services[0].name)}
  const logo=<a href="/" className="logo"><span><House strokeWidth={2.6}/><Check size={12} strokeWidth={4}/></span><b>{d.name.split(' ')[0]}<sub>{d.name.split(' ').slice(1).join(' ')}</sub></b></a>
  const links=Object.entries(d.pages).map(([href,title])=><a key={href} href={href} className={path===href||(item&&href==='/services/')?'active':''}>{title}</a>)
  return <div style={{'--blue':d.accent} as CSSProperties}>
@@ -27,12 +27,12 @@ export function App({path}:{path:string}){
  <button className="btn" onClick={book}>Book a service <ArrowUpRight/></button>
  <button className="menu" aria-label="Menu" aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
  <main>
- {home?<Showcase city={city} book={book}/>:!services&&<section className="ice"><div className="wrap hero"><div>
- <small><i/> {item?'Repair service':about?'About '+d.name:contact?'Contact us':'Serving '+city}</small>
- <h1>{item?item.name+' repair':about?'Meet '+d.name:contact?'Let’s talk repairs.':'Page not found'}</h1>
- <p>{item?item.issues+'. All brands welcome. Request a home visit in '+city+'.':about?d.about:contact?'Request a visit in '+city+' or choose another city in the menu.':<a href="/">Return home</a>}</p>
- <div className="actions"><button className="btn" onClick={book}>Book a service <ArrowRight/></button>
- {contact&&d.phone?<a href={'tel:'+d.phone}>{d.phone}</a>:<a className="btn light" href={home?'#services':'/services/'}>Explore services <ArrowRight/></a>}</div>
+ {home?<Showcase city={city} book={book}/>:!services&&<section className={about?'ice about':'ice'}><div className="wrap hero"><div>
+ <small><i/> {item?'Repair service':about?'About us':contact?'Contact us':'Serving '+city}</small>
+ <h1>{item?item.name+' repair':about?d.name:contact?'Let’s talk repairs.':'Page not found'}</h1>
+ <p>{item?item.issues+'. All brands served in '+city+'.':about?d.about:contact?'Request a visit in '+city+'. Change cities above.':<a href="/">Return home</a>}</p>
+ <div className="actions"><button className="btn" onClick={book}>Book a visit <ArrowRight/></button>
+ {contact&&d.phone?<a href={'tel:'+d.phone}>{d.phone}</a>:<a className="btn light" href={home?'#services':'/services/'}>Services <ArrowRight/></a>}</div>
  {contact&&<p>Service areas · {d.cities.join(', ')}</p>}</div>
  <div className={'visual '+(!scene?'product':'')}><img src={scene?scene.src:item?.image} alt={scene?scene.task:item?.name}/>
  <div className="badge"><span><ShieldCheck/></span><div>Doorstep service<b><MapPin size={13}/>{city}</b></div></div></div>
@@ -43,5 +43,5 @@ export function App({path}:{path:string}){
  <section className="dark"><div className="wrap block"><small><CalendarDays size={17}/> How it works</small><h2>From request to repair</h2><div className="steps">{d.steps.map(([title,desc],i)=><article key={title}><strong>0{i+1}</strong><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>
  <section className="wrap block faq"><h2>Common questions</h2>{d.faq.map(([q,a])=><details key={q}><summary>{q}<Plus/></summary><p>{a}</p></details>)}</section>
  </main><footer><div className="wrap row">{logo}{links}<button className="btn" onClick={book}>Book a service <ArrowRight/></button></div></footer>
- {booking&&<Booking initial={booking} city={city} close={()=>open('')}/>}</div>
+ {booking!==null&&<Booking initial={booking} city={city} close={()=>open(null)}/>}</div>
 }

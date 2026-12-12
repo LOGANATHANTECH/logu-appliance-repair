@@ -109,3 +109,78 @@ summary svg{transition:.35s}
 @keyframes shine{0%,60%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
 @keyframes bounce{50%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){*::after{animation:none!important}.sweep{display:none}}
+
+/* Personalised visit summary */
+.visit-card{text-align:center;overflow-wrap:anywhere;padding-top:8px;animation:enter .45s both}
+.visit-icon{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#c1fc65;color:#102448;margin:0 auto 20px;box-shadow:0 0 0 8px #effbdd;animation:pop .65s both}
+.visit-icon svg{width:32px;height:32px}
+.visit-card small{justify-content:center}
+.visit-card h2{margin:10px 0 20px}
+.visit-time{border-radius:20px;background:radial-gradient(ellipse at top right,#224eb6,transparent 85%),#091936;color:#dceaff;display:grid;justify-items:center;gap:7px;padding:22px 14px;font-size:14px;animation:drop .5s .18s both}
+.visit-time strong{font-size:24px;line-height:1.15;color:white;max-width:100%}
+.visit-time svg{color:#c1fc65}
+.visit-card p{margin:18px auto;font-size:15px}
+.visit-card button{margin:auto}
+.visit-card .finish{width:100%;margin-bottom:18px}
+
+/* Inner pages and interaction states */
+.about{background:linear-gradient(125deg,#081b39,#14376c);color:white}
+.about small{color:#cbff86}
+.about .hero p{color:#e2eeff}
+.about .badge{color:#102448}
+.about .btn:not(.light){background:#c1fc65;color:#091936}
+.about .light{color:white;background:#ffffff0d;border-color:#acc4e9}
+.hero .light svg{transform:none}
+.hero h1{font-size:clamp(40px,4.6vw,62px);text-wrap:balance}
+.hero .actions+p{margin-top:18px}
+.picker+div[role=alert]{color:#a21c28;margin:-6px 0 14px;font-size:14px}
+:is(button,a,summary):focus-visible{outline:3px solid #ff9938;outline-offset:3px}
+.steps article,.visual img,.logo span,.steps strong,.grid a img,summary svg,input,textarea{transition:transform .35s,scale .35s,box-shadow .35s,background-color .25s,border-color .25s}
+nav a,footer a,.btn,.menu,.controls button,summary,.picker button,.close,.copy a{transition:color .22s,background-color .25s,box-shadow .3s,translate .25s,scale .25s,transform .25s}
+@media(hover:hover) and (pointer:fine){
+ nav a:hover,footer a:hover,.copy a:hover,.more:hover{translate:0 -3px}
+ .logo:hover span{transform:rotate(-10deg) scale(1.12)}
+ .about .btn:not(.light):hover,.copy .btn:hover{background:#dcffa3;box-shadow:0 7px 25px #baff6440}
+ .about .light:hover{background:white;color:#091936}
+ .btn:hover{box-shadow:0 10px 22px #123caf30}
+ .visual:hover img{scale:1.035}
+ .steps article:hover{translate:0 -6px;box-shadow:0 12px 30px #040e28aa;border-color:#bbfe66}
+ .steps article{transition:translate .4s,border-color .4s,box-shadow .4s}
+ .steps article:hover strong{scale:1.12;background-color:white}
+ summary:hover{color:#1747c8;translate:5px 0}
+ summary:hover svg,.controls button:hover,.menu:hover{scale:1.13}
+ .close:hover{transform:rotate(90deg)}
+ .picker button:hover,input:hover,textarea:hover{border-color:#426ce3;box-shadow:0 0 0 3px #225bf511}
+ [role=option]:hover{padding-left:19px}
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(button,a,summary,[role=option]):active{scale:.96;transition:scale .1s}
+}
+@media(max-width:600px){
+ .copy h1{font-size:clamp(34px,10vw,46px);margin:12px 0}
+ .stage,.hero{padding-top:26px;gap:23px}
+ .hero h1,#services h1{font-size:clamp(29px,8.4vw,38px);margin:12px 0 14px}
+ .hero p,.copy p,.faq p,.steps p{font-size:15px;line-height:1.5}
+ .hero .actions .btn{font-size:14px}
+ h2,dialog h2{font-size:clamp(23px,6.6vw,29px)}
+ .block{padding:32px 0}
+ .steps{gap:12px;margin-top:18px}
+ .steps article{padding:18px;display:grid;grid-template-columns:36px 1fr;gap:4px 12px}
+ .steps strong{width:36px;font-size:14px}
+ .steps article:after{top:35px;width:calc(100% - 66px)}
+ .steps h3,.steps p{grid-column:1 / -1}
+ .steps h3{font-size:17px;margin:8px 0 0}
+ .steps p,.grid p{font-size:14px}
+ .grid a{font-size:14px}
+ summary{font-size:16px}
+ summary svg{flex:none;width:19px}
+ details{padding:16px 0}
+ .faq h2{margin-bottom:10px}
+ .menu,.close,.controls button{min-width:40px;min-height:40px;justify-content:center}
+ .close{top:12px;right:12px}
+ .show{gap:0;padding:10px 22px}
+ .show a{min-height:46px}
+ dialog h2{margin:14px 0}
+ dialog label,.picker,.thanks{font-size:14px}
+ dialog input,dialog textarea,.picker:not(.location) button{font-size:16px}
+}
