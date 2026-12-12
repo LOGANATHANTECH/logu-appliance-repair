@@ -1,6 +1,6 @@
 import {Picker} from './Picker'
 import {useState} from 'react'
-import {site} from './siteData'
+import {site} from '../siteData'
 import {ArrowRight,X,CalendarClock,CopyCheck,Sparkles} from 'lucide-react'
 export function Booking({initial,city,close}:{initial:string,city:string,close:()=>void}){
  const [step,next]=useState(0),[msg,set]=useState(''),[status,announce]=useState('')

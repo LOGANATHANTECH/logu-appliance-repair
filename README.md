@@ -47,7 +47,7 @@ All values in this file are public. Keep credentials and private customer inform
 
 3. Visit `/services/dryer/` and check the image and booking selection. The next build generates the page automatically.
 
-The first three services use repair photos from `scenes` in the same order. Keep those lists aligned when reordering appliances.
+New appliances use [RepairDetails](src/components/RepairDetails.tsx) automatically. For a custom layout, create `src/pages/services/dryer.tsx` using the exact slug. Export a default component that accepts `ServiceProps`. See [washing-machine.tsx](src/pages/services/washing-machine.tsx) for a photo override.
 
 ## How visit requests work
 
@@ -86,10 +86,15 @@ The [Playwright test](test.mjs) checks generated pages at mobile and desktop wid
 
 | File | Responsibility |
 | --- | --- |
-| [src/App.tsx](src/App.tsx) | Page layout, navigation, city selection and service sections |
-| [src/Showcase.tsx](src/Showcase.tsx) | Homepage carousel, swipe controls and reduced-motion behavior |
-| [src/Booking.tsx](src/Booking.tsx) | Visit form, request summary and WhatsApp handoff |
-| [src/Picker.tsx](src/Picker.tsx) | Custom city and appliance dropdowns |
+| [src/App.tsx](src/App.tsx) | Route selection, city state and booking defaults |
+| [src/pages/](src/pages/) | Home, Services, About, Contact and the missing-page fallback |
+| [src/pages/services/](src/pages/services/) | One file per appliance, matched by URL slug |
+| [Layout](src/components/Layout.tsx) | Navigation, footer, repair steps and common questions |
+| [PageHero](src/components/PageHero.tsx) | Shared introduction for About, Contact and appliance pages |
+| [ServiceGrid](src/components/ServiceGrid.tsx) | Appliance cards for Home, Services and related repairs |
+| [src/components/Showcase.tsx](src/components/Showcase.tsx) | Homepage carousel, swipe controls and reduced-motion behavior |
+| [src/components/Booking.tsx](src/components/Booking.tsx) | Visit form, request summary and WhatsApp handoff |
+| [src/components/Picker.tsx](src/components/Picker.tsx) | Custom city and appliance dropdowns |
 | [src/style.css](src/style.css) | Responsive layouts, colors, animations and interaction states |
 | [src/main.tsx](src/main.tsx) | Browser entry point and React hydration |
 | [src/server.ts](src/server.ts) and [render.mjs](render.mjs) | Build-time rendering and page metadata |

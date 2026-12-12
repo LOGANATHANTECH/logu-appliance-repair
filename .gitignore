@@ -4,6 +4,8 @@ dist/
 .ssr/
 .vite/
 *.tsbuildinfo
+package-lock.json
+
 
 # Local environment
 .env

@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ArrowDown,Pause,Play} from 'lucide-react'
-import {site} from './siteData'
+import {site} from '../siteData'
 const scenes=site.scenes
 export function Showcase({city,book}:{city:string,book:()=>void}){
  const [index,set]=useState(0)
